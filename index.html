@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hitos Ley 32123 | ONP</title>
+
+<style>
+
+/* =========================================
+   COLORES INSTITUCIONALES ONP
+========================================= */
+
+:root {
+    --negro: #121614;
+    --azul: #0471AC;
+    --verde: #48AE47;
+    --blanco: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f2f6f7;
+    color: var(--negro);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.contenedor {
+    max-width: 1280px;
+    margin: auto;
+    padding: 24px;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.encabezado {
+    background: var(--negro);
+    color: var(--blanco);
+    border-radius: 14px;
+    padding: 22px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.encabezado h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.encabezado p {
+    margin: 5px 0 0;
+    color: #dce9e8;
+}
+
+.logo {
+    max-width: 155px;
+    max-height: 75px;
+    object-fit: contain;
+    background: var(--blanco);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.indicador {
+    background: var(--blanco);
+    border-radius: 12px;
+    border-top: 4px solid var(--verde);
+    padding: 14px 20px;
+    box-shadow: 0 2px 10px #12161412;
+}
+
+.indicador strong {
+    display: block;
+    font-size: 27px;
+    color: var(--azul);
+}
+
+/* =========================================
+   FILTROS
+========================================= */
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.filtros input,
+.filtros select {
+    padding: 11px;
+    border: 1px solid #c9d6db;
+    border-radius: 8px;
+    background: var(--blanco);
+    color: var(--negro);
+    font: inherit;
+}
+
+.filtros input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filtros button {
+    background: var(--azul);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.filtros button:hover {
+    background: #035987;
+}
+
+/* =========================================
+   TÍTULOS DE AÑOS
+========================================= */
+
+.anio {
+    font-size: 20px;
+    color: var(--azul);
+    font-weight: bold;
+    margin: 24px 0 12px;
+    border-bottom: 2px solid var(--verde);
+    padding-bottom: 7px;
+}
+
+/* =========================================
+   TARJETAS DE HITOS
+========================================= */
+
+.grilla {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(280px, 1fr)
+    );
+    gap: 12px;
+}
+
+.tarjeta {
+    background: var(--blanco);
+    border: 1px solid #dbe5e8;
+    border-left: 5px solid var(--azul);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 7px #1216140b;
+}
+
+.tarjeta-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.fecha {
+    font-weight: bold;
+    color: var(--azul);
+    white-space: nowrap;
+}
+
+.etiqueta {
+    font-size: 11px;
+    font-weight: bold;
+    background: #e8f3fa;
+    color: #035681;
+    border-radius: 30px;
+    padding: 4px 9px;
+    text-align: center;
+}
+
+.tarjeta h3 {
+    font-size: 14px;
+    line-height: 1.45;
+    margin: 0;
+    font-weight: 600;
+}
+
+.sin-resultados {
+    padding: 35px;
+    text-align: center;
+    background: var(--blanco);
+    border-radius: 12px;
+}
+
+footer {
+    font-size: 12px;
+    color: #526269;
+    margin-top: 26px;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .contenedor {
+        padding: 12px;
+    }
+
+    .encabezado {
+        padding: 18px;
+        align-items: flex-start;
+    }
+
+    .encabezado h1 {
+        font-size: 21px;
+    }
+
+    .logo {
+        max-width: 90px;
+    }
+
+    .indicadores {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="contenedor" id="app">
+
+    <!-- =====================================
+         ENCABEZADO
+    ====================================== -->
+
+    <header class="encabezado">
+
+        <div>
+            <h1>Hitos de la Ley N.° 32123</h1>
+            <p>Cronograma de hitos por pilar | ONP</p>
+        </div>
+
+        <img
+            class="logo"
+            src="http://intranet/Plantillas/Logo%20oficial%20de%20la%20ONP/Logo_ONP_2026.png"
+            alt="Logo ONP"
+            onerror="this.style.display='none'"
+        >
+
+    </header>
+
+    <!-- =====================================
+         INDICADORES
+    ====================================== -->
+
+    <section class="indicadores">
+
+        <div class="indicador">
+            <strong id="totalHitos">0</strong>
+            Hitos registrados
+        </div>
+
+        <div class="indicador">
+            <strong id="totalAnios">0</strong>
+            Años comprendidos
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         FILTROS
+    ====================================== -->
+
+    <div class="filtros">
+
+        <input
+            type="search"
+            id="buscar"
+            placeholder="Buscar hito o fecha..."
+            aria-label="Buscar hito"
+        >
+
+        <select id="pilar" aria-label="Filtrar por pilar">
+
+            <option value="">Todos los pilares</option>
+
+            <option value="PC">
+                Pilar contributivo
+            </option>
+
+            <option value="PSC">
+                Pilar semicontributivo
+            </option>
+
+            <option value="PNC">
+                Pilar no contributivo
+            </option>
+
+            <option value="PV">
+                Pilar voluntario
+            </option>
+
+            <!<option value="GENERAL"
+                General
+            </option>-->
+
+        </select>
+
+        <select
+            id="filtroAnio"
+            aria-label="Filtrar por año"
+        >
+
+            <option value="">Todos los años</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+
+        </select>
+
+        <button type="button" id="limpiar">
+            Limpiar filtros
+        </button>
+
+    </div>
+
+    <!-- =====================================
+         RESULTADOS
+    ====================================== -->
+
+    <p>
+        Mostrando
+        <strong id="cantidadMostrada">0</strong>
+        hitos.
+    </p>
+
+    <div id="resultados" aria-live="polite"></div>
+
+    <!-- =====================================
+         PIE DE PÁGINA
+    ====================================== -->
+
+    <footer>
+        Fuente: Hoja "Hitos Ley 32123" <!del archivo Excel
+        proporcionado. El logo requiere acceso a la
+        intranet ONP.-->
+    </footer>
+
+</main>
+
+<script>
+
+/* =========================================
+   DATOS DE LA HOJA HITOS LEY 32123
+========================================= */
+
+const hitos = [
+
+{
+    fecha: "2025-09-06",
+    pilar: "GENERAL",
+    descripcion: "Inicio de Vigencia de la Ley N° 32123"
+},
+
+{
+    fecha: "2025-09-06",
+    pilar: "PC",
+    descripcion: "Inicio de la obligación de aporte al Fondo Pesquero (FCJTP)"
+},
+
+{
+    fecha: "2025-09-06",
+    pilar: "PSC",
+    descripcion: "Derecho de afiliados al SPP con aportes indebidamente pagados a la ONP (con >=65 años) a solicitar pensión al SNP"
+},
+
+{
+    fecha: "2026-01-01",
+    pilar: "PNC",
+    descripcion: "Ampliación de cobertura Pensión No Contributiva (Pensión 65) a adultos > 75 años en situación de pobreza no extrema afiliados al Sistema."
+},
+
+{
+    fecha: "2027-02-05",
+    pilar: "PV",
+    descripcion: "ONP remite a la SBS el padrón de afiliados al SNP activos (excluyendo mayores de 65, fallecidos y pensionistas) para presupuesto 2028."
+},
+
+{
+    fecha: "2026-03-06",
+    pilar: "PC",
+    descripcion: "Aprobación del Plan de Implementación de la PAST y FAS"
+},
+
+{
+    fecha: "2026-03-06",
+    pilar: "PNC",
+    descripcion: "Registro obligatorio de perceptores actuales de pensiones no contributivas (Pensión 65, Contigo) en el AIRHSP"
+},
+
+{
+    fecha: "2026-07-01",
+    pilar: "PC",
+    descripcion: "Inicio del pago del beneficio del Fondo Pesquero (FCJTP)"
+},
+
+{
+    fecha: "2026-09-05",
+    pilar: "PC",
+    descripcion: "Fecha máxima de publicación del Reglamento Operativo para Traslados"
+},
+
+{
+    fecha: "2026-09-05",
+    pilar: "PSC",
+    descripcion: "Reglamento Operativo del Pilar Semicontributivo aprobado y publicado"
+},
+
+{
+    fecha: "2026-09-06",
+    pilar: "PV",
+    descripcion: "Apertura de Cuentas Especiales por Consumo (EAF)"
+},
+
+{
+    fecha: "2027-01-01",
+    pilar: "PNC",
+    descripcion: "Inicio de la Transferencia efectiva de adm., gestión del pago y recursos de Pensiones No Contributivas"
+},
+
+{
+    fecha: "2027-01-01",
+    pilar: "PV",
+    descripcion: "Inicio del cómputo de boletas para Aporte por Consumo"
+},
+
+{
+    fecha: "2027-02-01",
+    pilar: "PSC",
+    descripcion: "Inicio de atención de solicitudes de pensión por pagos indebidos al SNP con soporte automatizado (tentativo)"
+},
+
+{
+    fecha: "2027-02-05",
+    pilar: "PSC",
+    descripcion: "Inicio de presentación de solicitudes de pensiones semicontributivas de afiliados al SPP (100 días hábiles a partir de la aprobación del RO)"
+},
+
+{
+    fecha: "2027-05-31",
+    pilar: "PC",
+    descripcion: "Implementación de Boletín Informativo"
+},
+
+{
+    fecha: "2027-05-31",
+    pilar: "PC",
+    descripcion: "Fin de la implementación progresiva de procesos de elección y de afiliación"
+},
+
+{
+    fecha: "2027-06-01",
+    pilar: "PC",
+    descripcion: "Inicio de Traslados a través de la PAST"
+},
+
+{
+    fecha: "2027-06-01",
+    pilar: "PC",
+    descripcion: "Inicio del periodo de 12 meses de libre elección de régimen (SNP o SPP) para ciudadanos de 18 o más años no afiliados"
+},
+
+{
+    fecha: "2027-09-05",
+    pilar: "PC",
+    descripcion: "Implementación Total del Registro Centralizado DL N° 20530 a cargo de la ONP"
+},
+
+{
+    fecha: "2027-09-06",
+    pilar: "PC",
+    descripcion: "Primera Revisión de la Edad de Jubilación"
+},
+
+{
+    fecha: "2028-06-01",
+    pilar: "PC",
+    descripcion: "Afiliación Automática al SPP (para quienes no eligieron regimen)"
+},
+
+{
+    fecha: "2028-10-31",
+    pilar: "PV",
+    descripcion: "MEF traslada a ONP base de datos remitida por SUNAT para liquidación y determinación de cálculo individual del beneficio"
+}
+
+];
+
+/* =========================================
+   NOMBRES DE PILARES
+========================================= */
+
+const nombresPilares = {
+
+    PC: "Pilar contributivo",
+
+    PSC: "Pilar semicontributivo",
+
+    PNC: "Pilar no contributivo",
+
+    PV: "Pilar voluntario",
+
+    GENERAL: "General"
+
+};
+
+/* =========================================
+   ELEMENTOS HTML
+========================================= */
+
+const buscar =
+    document.getElementById("buscar");
+
+const filtroPilar =
+    document.getElementById("pilar");
+
+const filtroAnio =
+    document.getElementById("filtroAnio");
+
+const resultados =
+    document.getElementById("resultados");
+
+const cantidadMostrada =
+    document.getElementById("cantidadMostrada");
+
+/* =========================================
+   INDICADORES
+========================================= */
+
+document.getElementById("totalHitos").textContent =
+    hitos.length;
+
+document.getElementById("totalAnios").textContent =
+    new Set(
+        hitos.map(h => h.fecha.substring(0, 4))
+    ).size;
+
+/* =========================================
+   SEGURIDAD DE TEXTO
+========================================= */
+
+function escaparHTML(texto) {
+
+    return String(texto).replace(
+        /[&<>"']/g,
+        caracter => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[caracter]
+    );
+
+}
+
+/* =========================================
+   FORMATO DE FECHAS
+========================================= */
+
+function formatearFecha(fecha) {
+
+    const partes = fecha.split("-");
+
+    return partes[2] + "/" +
+           partes[1] + "/" +
+           partes[0];
+
+}
+
+/* =========================================
+   MOSTRAR HITOS
+========================================= */
+
+function mostrarHitos() {
+
+    const texto =
+        buscar.value.trim().toLowerCase();
+
+    const pilarSeleccionado =
+        filtroPilar.value;
+
+    const anioSeleccionado =
+        filtroAnio.value;
+
+    let filtrados = hitos.filter(hito => {
+
+        const contenido = (
+            hito.descripcion + " " +
+            hito.fecha + " " +
+            nombresPilares[hito.pilar]
+        ).toLowerCase();
+
+        const coincideTexto =
+            !texto || contenido.includes(texto);
+
+        const coincidePilar =
+            !pilarSeleccionado ||
+            hito.pilar === pilarSeleccionado;
+
+        const coincideAnio =
+            !anioSeleccionado ||
+            hito.fecha.startsWith(anioSeleccionado);
+
+        return coincideTexto &&
+               coincidePilar &&
+               coincideAnio;
+
+    });
+
+    filtrados.sort((a, b) =>
+        a.fecha.localeCompare(b.fecha)
+    );
+
+    cantidadMostrada.textContent =
+        filtrados.length;
+
+    resultados.innerHTML = "";
+
+    if (filtrados.length === 0) {
+
+        resultados.innerHTML = `
+            <div class="sin-resultados">
+                No se encontraron hitos
+                con los filtros seleccionados.
+            </div>
+        `;
+
+        return;
+    }
+
+    const anios = [
+        ...new Set(
+            filtrados.map(
+                h => h.fecha.substring(0, 4)
+            )
+        )
+    ].sort();
+
+    anios.forEach(anio => {
+
+        const seccion =
+            document.createElement("section");
+
+        const titulo =
+            document.createElement("h2");
+
+        titulo.className = "anio";
+
+        titulo.textContent = anio;
+
+        seccion.appendChild(titulo);
+
+        const grilla =
+            document.createElement("div");
+
+        grilla.className = "grilla";
+
+        const hitosAnio = filtrados.filter(
+            h => h.fecha.startsWith(anio)
+        );
+
+        hitosAnio.forEach(hito => {
+
+            const tarjeta =
+                document.createElement("article");
+
+            tarjeta.className = "tarjeta";
+
+            tarjeta.innerHTML = `
+
+                <div class="tarjeta-superior">
+
+                    <span class="fecha">
+                        ${formatearFecha(hito.fecha)}
+                    </span>
+
+                    <span class="etiqueta">
+                        ${escaparHTML(
+                            nombresPilares[hito.pilar]
+                        )}
+                    </span>
+
+                </div>
+
+                <h3>
+                    ${escaparHTML(hito.descripcion)}
+                </h3>
+
+            `;
+
+            grilla.appendChild(tarjeta);
+
+        });
+
+        seccion.appendChild(grilla);
+
+        resultados.appendChild(seccion);
+
+    });
+
+}
+
+/* =========================================
+   EVENTOS DE FILTROS
+========================================= */
+
+buscar.addEventListener(
+    "input",
+    mostrarHitos
+);
+
+filtroPilar.addEventListener(
+    "change",
+    mostrarHitos
+);
+
+filtroAnio.addEventListener(
+    "change",
+    mostrarHitos
+);
+
+/* =========================================
+   LIMPIAR FILTROS
+========================================= */
+
+document.getElementById("limpiar")
+.addEventListener("click", function() {
+
+    buscar.value = "";
+
+    filtroPilar.value = "";
+
+    filtroAnio.value = "";
+
+    mostrarHitos();
+
+});
+
+/* =========================================
+   INICIALIZACIÓN
+========================================= */
+
+mostrarHitos();
+
+</script>
+
+</body>
+</html>
